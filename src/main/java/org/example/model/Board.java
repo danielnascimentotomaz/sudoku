@@ -17,6 +17,7 @@ public class Board {
         this.spaces = spaces;
     }
 
+
     public List<List<Space>> getSpaces() {
         return spaces;
     }
@@ -99,9 +100,11 @@ public class Board {
            return false;
         }
 
-        space.setActual(value);
+        space.setActual(value);// ✅ altera o próprio objeto dentro da lista
 
         return true;
+
+
 
     }
 

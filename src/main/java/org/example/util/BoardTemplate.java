@@ -5,9 +5,11 @@ public final class BoardTemplate {
     private BoardTemplate() {
     }
 
+    // sudoku[coluna][linha]
+    // var space = spaces.get(col).get(row);
+
     public final static String BOARD_TEMPLATE =
             """
-            ""\"
             *************************************************************************************
             *|---0---||---1---||---2---|*|---3---||---4---||---5---|*|---6---||---7---||---8---|*
             *|       ||       ||       |*|       ||       ||       |*|       ||       ||       |*
@@ -57,7 +59,20 @@ public final class BoardTemplate {
             *|       ||       ||       |*|       ||       ||       |*|       ||       ||       |*
             *|---0---||---1---||---2---|*|---3---||---4---||---5---|*|---6---||---7---||---8---|*
             *************************************************************************************
-            ""\";
-
+        
             """;
 }
+/*
+💡 Resumo
+
+Ao criar a matriz, o for define a estrutura interna.
+
+Visualmente, os números podem parecer iguais.
+
+O que muda é apenas:
+
+Como você acessa um elemento específico
+
+Como você altera um valor individual
+
+ */
