@@ -1,0 +1,72 @@
+package org.example.ui.custom.input;
+
+import org.example.model.Space;
+import org.example.service.EventEnum;
+import org.example.service.EventListemer;
+
+import javax.swing.*;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import java.awt.*;
+
+public class NumberText extends JTextField implements EventListemer {
+
+    private final Space space;
+
+
+    public NumberText(Space space) {
+        this.space = space;
+        var dimension = new Dimension(50,50);
+        this.setSize(dimension);
+        this.setPreferredSize(dimension);
+        this.setVisible(true);
+        this.setFont(new Font("Arial",Font.PLAIN,20));
+        this.setHorizontalAlignment(CENTER);
+        this.setDocument(new NumberTextLimit());
+        this.setEnabled(!space.isFixed());
+        if (space.isFixed()){
+            this.setText(space.getActual().toString());
+        }
+
+        this.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                changesSpace();
+
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                changesSpace();
+
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                changesSpace();
+
+            }
+
+
+            private void changesSpace(){
+                if (getText().isEmpty()){
+                    space.clearSpace();
+                    return;
+                }
+
+                space.setActual(Integer.parseInt(getText()));
+
+            }
+        });
+
+
+    }
+
+    @Override
+    public void update(EventEnum eventType) {
+        if (eventType.equals(EventEnum.CLEAR_SPACE) && (this.isEnabled())){
+            this.setText("");
+        }
+
+    }
+}
